@@ -8,8 +8,8 @@ import {
   motion,
   Reorder,
   useDragControls,
-  useReducedMotion,
 } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ChevronDown, ChevronUp, GripVertical, Lock, PenLine, Plus, X } from "lucide-react";
 import BN from "bn.js";
 import { permissionPdaFromAccount } from "@magicblock-labs/ephemeral-rollups-sdk";
@@ -55,7 +55,7 @@ function ChosenRow({
   onMove: (delta: -1 | 1) => void;
 }) {
   const controls = useDragControls();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const t = useT();
 
   return (
@@ -133,7 +133,7 @@ export function RankingBuilder({
   const { connection } = useConnection();
   const t = useT();
   const toast = useToast();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const others = participants
     .filter((p) => p.side !== me.side)

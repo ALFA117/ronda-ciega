@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Table2 } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { Label, Note } from "../ui";
@@ -36,7 +37,7 @@ export function ChartFrame({
   children: React.ReactNode;
 }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [asTable, setAsTable] = useState(false);
 
   return (

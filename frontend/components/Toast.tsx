@@ -8,7 +8,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { AlertCircle, Check, X } from "lucide-react";
 import { springPanel } from "@/lib/motion";
 
@@ -29,7 +30,7 @@ const Ctx = createContext<(text: string, tone?: Tone) => void>(() => {});
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
   const next = useRef(0);
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const dismiss = useCallback(
     (id: number) => setToasts((t) => t.filter((x) => x.id !== id)),

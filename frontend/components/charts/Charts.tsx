@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useT } from "@/lib/i18n";
 import { NONE } from "@/lib/constants";
 import { framesFor, RoundAccount } from "@/lib/program";
@@ -20,7 +21,7 @@ const GAP = 2;
  */
 export function ConvergenceChart({ round }: { round: RoundAccount }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const frames = round.transparent ? framesFor(round) : [];
   const total = round.founderCount;
@@ -191,7 +192,7 @@ export function LatencyChart({
   ticks?: number;
 }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref);
   const max = Math.max(oneTxMs, perTickMs);

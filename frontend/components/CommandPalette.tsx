@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Connection } from "@solana/web3.js";
 import { CornerDownLeft, Hash, Search, Sparkles } from "lucide-react";
 import { DEVNET_RPC } from "@/lib/constants";
@@ -31,7 +32,7 @@ interface Item {
 export function CommandPalette() {
   const t = useT();
   const router = useRouter();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");

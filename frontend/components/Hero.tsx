@@ -2,7 +2,8 @@
 
 import { Fragment, useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ArrowDown } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { FlowMap } from "./Flow";
@@ -20,7 +21,7 @@ import { SealedRound } from "./SealedRound";
  */
 export function Hero() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({

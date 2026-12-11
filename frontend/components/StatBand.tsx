@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { useOnScreen } from "@/hooks/useOnScreen";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useT } from "@/lib/i18n";
 import { RollupPulse } from "./RollupPulse";
 
@@ -26,7 +27,7 @@ const DURATION_MS = 900;
  * the page is allowed to lose, which is the same rule the entrances follow.
  */
 function Counter({ to, run }: { to: number; run: boolean }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [n, setN] = useState(reduce ? to : 0);
 
   useEffect(() => {
@@ -89,7 +90,7 @@ function Counter({ to, run }: { to: number; run: boolean }) {
  */
 export function StatBand() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref, 80);
 

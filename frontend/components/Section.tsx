@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useOnScreen } from "@/hooks/useOnScreen";
 import { easeEnter } from "@/lib/motion";
 
@@ -30,7 +31,7 @@ export function Section({
   children: React.ReactNode;
   wide?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref, 90);
 

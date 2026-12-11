@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Terminal } from "lucide-react";
 import { ACCOUNT_SIZE, countAccounts, curlFor } from "@/lib/chain-facts";
 import { DEVNET_RPC } from "@/lib/constants";
@@ -28,7 +29,7 @@ interface Row {
  */
 export function LedgerProof() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

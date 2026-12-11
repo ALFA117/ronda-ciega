@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { springLayout } from "@/lib/motion";
 import { NONE } from "@/lib/constants";
 import { useT } from "@/lib/i18n";
@@ -38,7 +39,7 @@ export function MatchGraph({
   pairs: number[];
   compact?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const rows = Math.max(left.length, right.length);
   // A round with nobody on one side still renders a frame rather than a
   // zero-height box that looks like a broken component.

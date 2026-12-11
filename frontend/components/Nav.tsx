@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Menu, Search, X } from "lucide-react";
 import { easeEnter, springPanel, springSnappy } from "@/lib/motion";
 import { useT } from "@/lib/i18n";
@@ -31,7 +32,7 @@ const SECTION_IDS = [
 
 export function Nav() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [open, setOpen] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
   const active = useActiveSection(SECTION_IDS);

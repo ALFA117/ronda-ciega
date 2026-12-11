@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ArrowUpRight, Lock } from "lucide-react";
 import { RoundAccount } from "@/lib/program";
 import { useParticipants } from "@/hooks/useParticipants";
@@ -22,7 +23,7 @@ import { useT } from "@/lib/i18n";
  */
 export function Ticker({ round }: { round: RoundAccount }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { participants } = useParticipants(round.address.toBase58(), true, 0);
   const [i, setI] = useState(0);
 

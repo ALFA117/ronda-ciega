@@ -1,7 +1,7 @@
 "use client";
 
 import { ReactNode, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRightLeft,
   Check,
@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { useOnScreen } from "@/hooks/useOnScreen";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { enclaveSpan, FLOW, StepState, Tone } from "@/lib/flow";
 
 const ICONS = {
@@ -133,7 +134,7 @@ function Node({
  */
 export function FlowMap() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref, -120);
   const span = enclaveSpan();
@@ -143,7 +144,13 @@ export function FlowMap() {
   // settles fully lit — nothing here depends on the animation having run.
   const [lit, setLit] = useState(reduce ? FLOW.length : 0);
   useEffect(() => {
-    if (!shown || reduce) return;
+    // Reduced motion is only known after hydration, so it can arrive after
+    // the state above was seeded: settle fully lit whenever it does.
+    if (reduce) {
+      setLit(FLOW.length);
+      return;
+    }
+    if (!shown) return;
     const id = setInterval(
       () => setLit((n) => (n >= FLOW.length ? (clearInterval(id), n) : n + 1)),
       380,
@@ -277,7 +284,7 @@ export interface RailStep {
  * progress bar rather than carrying one.
  */
 export function Rail({ steps }: { steps: RailStep[] }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   return (
     <ol className="relative">

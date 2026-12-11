@@ -1,7 +1,8 @@
 "use client";
 
 import { useWallet } from "@solana/wallet-adapter-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Droplets, Wallet } from "lucide-react";
 import { useT } from "@/lib/i18n";
 import { usePreflight } from "@/hooks/usePreflight";
@@ -36,7 +37,7 @@ const FAUCET = "https://faucet.solana.com/";
 export function StartPanel() {
   const wallet = useWallet();
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { lowBalance, balanceSol } = usePreflight();
 
   const connected = !!wallet.publicKey;

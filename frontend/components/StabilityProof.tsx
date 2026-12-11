@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Check, X } from "lucide-react";
 import {
   NONE,
@@ -84,7 +84,7 @@ interface Report {
  */
 export function StabilityProof() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [report, setReport] = useState<Report | null>(null);
   const [busy, setBusy] = useState(false);
 

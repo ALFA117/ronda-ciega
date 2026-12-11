@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useConnection } from "@solana/wallet-adapter-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useT, useLocale } from "@/lib/i18n";
 import { RoundAccount } from "@/lib/program";
 import {
@@ -48,7 +49,7 @@ export function SettlementTimeline({
   const { connection } = useConnection();
   const { locale } = useLocale();
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [openedAt, setOpenedAt] = useState<number | null>(null);
   const [settlePaidAt, setSettlePaidAt] = useState<number | null>(null);
 

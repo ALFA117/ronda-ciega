@@ -1,7 +1,8 @@
 "use client";
 
 import { RefObject, useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { NONE } from "@/lib/constants";
 import { ParticipantAccount, RoundAccount } from "@/lib/program";
 import { shownStatus } from "@/lib/rounds";
@@ -31,7 +32,7 @@ export function StickySummary({
   anchor: RefObject<HTMLElement>;
 }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [show, setShow] = useState(false);
 
   useEffect(() => {

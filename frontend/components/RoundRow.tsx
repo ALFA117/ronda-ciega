@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ArrowUpRight } from "lucide-react";
 import { NONE } from "@/lib/constants";
 import { RoundAccount } from "@/lib/program";
@@ -57,7 +58,7 @@ function PairingThumb({ round }: { round: RoundAccount }) {
 /** Who actually ended up with whom, without opening the round. */
 function Preview({ round }: { round: RoundAccount }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const { participants, loading } = useParticipants(round.address.toBase58(), true);
 
   if (loading || !participants) {
@@ -113,7 +114,7 @@ function Preview({ round }: { round: RoundAccount }) {
 
 export function RoundRow({ round }: { round: RoundAccount }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [peek, setPeek] = useState(false);
 
   // Pointer opens it on a laptop; on a phone there is no hover, so the chevron

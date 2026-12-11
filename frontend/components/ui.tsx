@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { Children, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import { easeEnter, riseIn, springSnappy, stagger } from "@/lib/motion";
 import { useOnScreen } from "@/hooks/useOnScreen";
@@ -66,7 +67,7 @@ export function Button({
   full?: boolean;
   size?: "sm" | "md";
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const tint = {
     primary: "glass-sealed text-chalk",
@@ -108,7 +109,7 @@ export function IconButton({
   label: string;
   active?: boolean;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   return (
     <motion.button
       onClick={onClick}
@@ -210,7 +211,7 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref);
   if (reduce) return <div className={className}>{children}</div>;
@@ -236,7 +237,7 @@ export function StaggerList({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref);
   // How many are arriving decides how fast each one may. A list this wraps
@@ -263,7 +264,7 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   return (
     <motion.div className={className} variants={reduce ? undefined : riseIn}>
       {children}

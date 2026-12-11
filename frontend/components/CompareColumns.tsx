@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useT } from "@/lib/i18n";
 import { useOnScreen } from "@/hooks/useOnScreen";
 
@@ -12,7 +13,7 @@ import { useOnScreen } from "@/hooks/useOnScreen";
  */
 export function CompareColumns() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref, 80);
 

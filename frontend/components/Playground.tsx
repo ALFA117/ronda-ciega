@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Check, Dices, Play, RotateCcw, Shuffle, SkipForward } from "lucide-react";
 import {
   NONE,
@@ -76,7 +77,7 @@ interface Step {
  */
 export function Playground() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   // Two seeds, because they answer different questions. The lists are one
   // market; the tie-break is the randomness the chain gets from the VRF. They
   // used to be the same number, so "shuffle" changed both at once and the

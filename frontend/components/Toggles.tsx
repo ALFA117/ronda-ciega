@@ -1,6 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 import { useLocale, useT } from "@/lib/i18n";
@@ -8,7 +9,7 @@ import { springSnappy } from "@/lib/motion";
 
 export function ThemeToggle() {
   const { theme, toggle } = useTheme();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const t = useT();
 
   return (
@@ -43,7 +44,7 @@ export function ThemeToggle() {
 
 export function LocaleToggle() {
   const { locale, setLocale } = useLocale();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const t = useT();
 
   return (

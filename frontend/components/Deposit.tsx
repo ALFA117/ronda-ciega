@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { LAMPORTS_PER_SOL, PublicKey, SystemProgram } from "@solana/web3.js";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Lock, PenLine, Wallet } from "lucide-react";
 import BN from "bn.js";
 import { getProgram, RoundAccount } from "@/lib/program";
@@ -37,7 +38,7 @@ export function DepositPanel({
   const { connection } = useConnection();
   const wallet = useWallet();
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const [sol, setSol] = useState("0.02");
   const [busy, setBusy] = useState(false);

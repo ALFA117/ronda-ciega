@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Check, ShieldCheck, X } from "lucide-react";
 import { framesFor, type RoundAccount } from "@/lib/program";
 import { verifyRound } from "@/lib/verify-round";
@@ -18,7 +19,7 @@ import { useT } from "@/lib/i18n";
  */
 export function VerifyPanel({ round }: { round: RoundAccount }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [result, setResult] = useState<ReturnType<typeof verifyRound> | null>(null);
   const [running, setRunning] = useState(false);
 

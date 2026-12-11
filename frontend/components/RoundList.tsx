@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { ChevronDown } from "lucide-react";
 import { interest } from "@/lib/rounds";
 import type { RoundAccount } from "@/lib/program";
@@ -35,7 +36,7 @@ const LEAD = 6;
 
 export function RoundList({ rounds }: { rounds: RoundAccount[] }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const [showRest, setShowRest] = useState(false);
 
   const substantial = rounds.filter((r) => interest(r) > 0);
