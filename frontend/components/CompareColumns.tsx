@@ -39,7 +39,7 @@ export function CompareColumns() {
           }`}
         >
           <h3
-            className={`font-mono text-xs uppercase tracking-[0.08em] ${
+            className={`font-mono text-xs uppercase tracking-[0.16em] ${
               c.ok ? "text-sealed" : "text-muted"
             }`}
           >
