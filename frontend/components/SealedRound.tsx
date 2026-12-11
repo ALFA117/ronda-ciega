@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useT } from "@/lib/i18n";
 
 /**
@@ -22,7 +23,7 @@ const PAIRS = ["F1 · B3", "F2 · B1", "F3 · B4", "F4 · B2"];
 
 export function SealedRound() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
 
   const spark = (fromX: number, y: number, i: number, side: "l" | "r") => {
     const dx = 180 - fromX;
@@ -30,6 +31,10 @@ export function SealedRound() {
     return (
       <motion.circle
         key={`${side}${i}`}
+        // A spark is meant to vanish: it is a ranking going into the enclave
+        // and never coming back. Marked so the UI cases do not read its
+        // fade-out as a data mark drawn at nothing (scripts/ui-cases.js).
+        data-decoration
         cx={fromX}
         cy={y}
         r={3}
@@ -59,8 +64,11 @@ export function SealedRound() {
     <motion.figure
       aria-hidden
       className="pointer-events-none select-none"
-      initial={reduce ? false : { opacity: 0, scale: 0.94 }}
-      animate={{ opacity: 1, scale: 1 }}
+      // Entrances move, they do not appear (lib/motion.ts): the diagram is in
+      // the document at full opacity, so a stalled or late hydration leaves it
+      // un-animated instead of invisible.
+      initial={reduce ? false : { scale: 0.94 }}
+      animate={{ scale: 1 }}
       transition={{ type: "spring", stiffness: 160, damping: 22, delay: 0.25 }}
     >
       <svg viewBox="0 0 360 330" className="h-auto w-full overflow-visible">
@@ -106,8 +114,8 @@ export function SealedRound() {
         {PAIRS.map((p, i) => (
           <motion.g
             key={p}
-            initial={reduce ? false : { opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduce ? false : { y: -10, scale: 0.9 }}
+            animate={{ y: 0, scale: 1 }}
             transition={{ delay: 1.6 + i * 0.35, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <rect x={18 + i * 84} y="270" width="72" height="28" rx="8" className="fill-surface stroke-settled" strokeWidth="1.2" />

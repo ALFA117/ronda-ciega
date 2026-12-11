@@ -231,6 +231,11 @@
         // Not laid out at all, or small enough to be an icon.
         if (frame.width < DRAWING_MIN_PX && frame.height < DRAWING_MIN_PX) continue;
         if (String(svg.getAttribute("class") || "").includes("lucide")) continue;
+        // A mark that declares itself decoration is meant to come and go —
+        // the sparks in the hero fade out as they enter the enclave, which is
+        // the picture, not a missing value. Only the marked element is
+        // skipped; the wires and nodes of the same drawing are still judged.
+        if (el.closest("[data-decoration]")) continue;
 
         const cs = getComputedStyle(el);
         if (cs.display === "none" || cs.visibility === "hidden") continue;
@@ -700,17 +705,18 @@
 
     async menu() {
       const btn = document.querySelector("header button[aria-expanded]");
-      // The button is always in the DOM; below xl it is displayed. Asserting
+      // The button is always in the DOM; below 1560px it is displayed (the
+      // links only fit inline from there — Nav.tsx, min-[1560px]). Asserting
       // existence rather than visibility is how this case first lied.
       const shown = btn && getComputedStyle(btn).display !== "none";
-      if (innerWidth >= 1280) {
+      if (innerWidth >= 1560) {
         const links = document.querySelectorAll("header nav a").length;
         return {
           pass: links === 7 && !shown,
           detail: { enlaces: links, botonMenuVisible: !!shown },
         };
       }
-      if (!shown) return { pass: false, detail: "no hay botón de menú visible bajo 1280px" };
+      if (!shown) return { pass: false, detail: "no hay botón de menú visible bajo 1560px" };
       btn.click();
       await sleep(650);
       const sheet = document.querySelector("[role=dialog]");
