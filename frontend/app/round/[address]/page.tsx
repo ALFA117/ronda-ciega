@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useRef } from "react";
 import { useWallet } from "@solana/wallet-adapter-react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { NOT_FOUND, useRound } from "@/hooks/useRound";
 import { YourStep } from "@/components/YourStep";
 import { RoundControls } from "@/components/RoundControls";
@@ -33,7 +34,7 @@ import {
 export default function RoundPage({ params }: { params: { address: string } }) {
   const wallet = useWallet();
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
   const { round, participants, delegated, loading, error, refresh } = useRound(
     params.address,

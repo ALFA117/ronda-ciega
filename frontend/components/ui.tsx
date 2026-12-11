@@ -214,16 +214,19 @@ export function Reveal({
   const reduce = usePrefersReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const shown = useOnScreen(ref);
-  if (reduce) return <div className={className}>{children}</div>;
+  // Same element either way. The preference only arrives after hydration, and
+  // swapping to a plain <div> then would unmount and remount everything this
+  // wraps (re-running its effects and fetches). Under reduced motion the block
+  // simply settles in place with no transition.
   return (
     <motion.div
       ref={ref}
       className={className}
       // Displacement only: content this wraps must be readable whether or not
       // the animation ever runs. See lib/motion.ts.
-      initial={{ y: 18 }}
-      animate={shown ? { y: 0 } : undefined}
-      transition={{ ...easeEnter, delay }}
+      initial={reduce ? false : { y: 18 }}
+      animate={reduce || shown ? { y: 0 } : undefined}
+      transition={reduce ? { duration: 0 } : { ...easeEnter, delay }}
     >
       {children}
     </motion.div>

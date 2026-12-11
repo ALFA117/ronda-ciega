@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { framesFor, ParticipantAccount, RoundAccount } from "@/lib/program";
 import { useT } from "@/lib/i18n";
@@ -27,7 +28,7 @@ export function MatchTheater({
   meWallet?: string;
 }) {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = usePrefersReducedMotion();
   const founders = participants.filter((p) => p.side === "founder");
   const builders = participants.filter((p) => p.side === "builder");
   const frames = framesFor(round);
@@ -45,8 +46,9 @@ export function MatchTheater({
   useEffect(() => {
     setFrame(scrubbable && !reduce ? 0 : frames.length - 1);
     setPlaying(scrubbable && !reduce);
-    // Restart whenever new frames land on chain.
-  }, [round.historyLen, round.status]); // eslint-disable-line react-hooks/exhaustive-deps
+    // Restart whenever new frames land on chain, or when the motion preference
+    // is known (it reads "no" until after hydration).
+  }, [round.historyLen, round.status, reduce]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const atEnd = frame >= frames.length - 1;
 
